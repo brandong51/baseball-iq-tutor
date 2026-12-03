@@ -94,8 +94,7 @@ I used MongoDB for the database, there are three collections in the database.
 
 ## Deployment 
 
-App URL: 
-
+App URL: https://baseball-iq-tutor.onrender.com/app
 
 ## Project Structure
 
