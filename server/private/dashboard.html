@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Sets the character encoding and makes the page responsive on mobile screens. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the browser tab title and loads the dashboard styles and behavior. -->
+    <title>Dashboard | Baseball IQ Tutor</title>
+    <script src="/js/dashboard.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Provides the app name and sign-out control. -->
+    <header>
+        <a href="/app">Baseball IQ Tutor</a>
+        <button type="button" id="signout-button">Sign Out</button>
+    </header>
+
+    <main class="dashboard-main">
+        <!-- Welcomes the signed-in user; JavaScript fills in their username. -->
+        <section class="dashboard-welcome" aria-labelledby="welcome-title">
+            <p>YOUR BASEBALL LEARNING SPACE</p>
+            <h1 id="welcome-title">Welcome, <span id="username">...</span></h1>
+            <p id="dashboard-message" role="status"></p>
+            <p>Learn the game through clear explanations, baseball facts, and statistics.</p>
+        </section>
+
+        <!-- Introduces the baseball topics available in the app. -->
+        <section class="dashboard-topics" aria-labelledby="topics-title">
+            <h2 id="topics-title">Explore baseball</h2>
+
+            <article>
+                <h3>Rules and strategy</h3>
+                <p>Understand the plays, decisions, and rules that shape the game.</p>
+            </article>
+
+            <article>
+                <h3>Players and teams</h3>
+                <p>Explore baseball stories, history, and notable teams and players.</p>
+            </article>
+
+            <article>
+                <h3>Statistics explained</h3>
+                <p>Learn what baseball stats mean and how to interpret them.</p>
+            </article>
+        </section>
+
+        <!-- Promotes the quiz and links to the quiz page. -->
+        <section class="quiz-promo" aria-labelledby="quiz-title">
+            <h2 id="quiz-title">Test your baseball knowledge</h2>
+            <p>Get five questions about baseball rules, strategy, or statistics.</p>
+            <a href="/quiz">Take a Quiz</a>
+        </section>
+
+        <!-- Presents the AI tutor as a place to get the coach's notes. -->
+        <section class="tutor-panel" aria-labelledby="tutor-title">
+            <p class="tutor-eyebrow">COACH'S NOTES</p>
+            <h2 id="tutor-title">Ask the AI Tutor</h2>
+            <p>Ask about baseball rules, strategy, players, and statistics.</p>
+
+            <!-- Sends the user's baseball question to the tutor through dashboard.js. -->
+            <form id="tutor-form">
+                <label for="question">What would you like to learn about baseball?</label>
+                <textarea
+                    id="question"
+                    name="question"
+                    maxlength="1000"
+                    placeholder="For example: What does OPS tell me about a hitter?"
+                    required
+                ></textarea>
+                <button type="submit">Ask the Tutor</button>
+
+                <!-- JavaScript displays the tutor's answer here and announces updates accessibly. -->
+                <p id="tutor-response" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

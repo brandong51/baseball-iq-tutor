@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Set the character encoding and support mobile screen sizes. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Baseball Quiz | Baseball IQ Tutor</title>
+
+    <!-- Load the quiz behavior and shared page styles. -->
+    <script src="/js/quiz.js" defer></script>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Main navigation and sign-out control. -->
+    <header>
+        <a href="/app">Baseball IQ Tutor</a>
+        <button type="button" id="signout-button">Sign Out</button>
+    </header>
+
+    <main class="dashboard-main">
+        <!-- Return to the protected dashboard. -->
+        <a href="/app">← Back to Dashboard</a>
+
+        <!-- Let the user select a topic and generate a quiz. -->
+        <section aria-labelledby="page-title">
+            <h1 id="page-title">Baseball Quiz</h1>
+            <p>Choose a topic and see how much you know.</p>
+
+            <form id="quiz-setup">
+                <label for="topic">Quiz topic</label>
+                <select id="topic" name="topic" required>
+                    <option value="Rules">Rules</option>
+                    <option value="Strategy">Strategy</option>
+                    <option value="Statistics">Statistics</option>
+                </select>
+                <button type="submit" id="generate-button">Generate Quiz</button>
+            </form>
+
+            <!-- JavaScript displays quiz status and error messages here. -->
+            <p id="quiz-message" role="status"></p>
+        </section>
+
+        <!-- JavaScript inserts the generated questions into this form. -->
+        <form id="quiz-form" hidden>
+            <div id="quiz-questions"></div>
+            <button type="submit">Submit Answers</button>
+        </form>
+
+        <!-- JavaScript displays the score, correct answers, and explanations here. -->
+        <section id="quiz-results" aria-live="polite" hidden>
+            <h2>Your Results</h2>
+            <div id="results-content"></div>
+            <button type="button" id="try-again-button">Try Another Quiz</button>
+        </section>
+
+        <!-- Show the user's saved quiz attempts. -->
+        <section id="quiz-history" aria-labelledby="history-title">
+            <h2 id="history-title">Recent Quiz Scores</h2>
+            <p id="history-message" role="status"></p>
+            <div id="history-content"></div>
+        </section>
+    </main>
+</body>
+</html>

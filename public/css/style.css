@@ -1,0 +1,870 @@
+/* Shared colors and shadows used throughout the site. */
+:root {
+    --green: #28543f;
+    --green-dark: #1c3f2e;
+    --red: #b64a3f;
+    --red-dark: #923a32;
+    --cream: #f7f4eb;
+    --white: #fffefa;
+    --slate: #667369;
+    --border: #e2e3d9;
+    --gold: #e1bd75;
+    --shadow: 0 10px 28px rgba(28, 63, 46, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--green-dark);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+/* Uses a more distinctive typeface for baseball-style headings. */
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+a {
+    color: var(--green);
+}
+
+a:hover {
+    color: var(--red-dark);
+}
+
+/* Styles buttons and gives them a small hover movement. */
+button {
+    border: 0;
+    border-radius: 8px;
+    background: var(--red);
+    color: var(--white);
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: 11px 18px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover {
+    background: var(--red-dark);
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+    transform: none;
+}
+
+/* Keeps keyboard focus visible for links, buttons, and form controls. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* Shared top navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px max(24px, calc((100% - 1100px) / 2));
+    background: var(--green-dark);
+    color: var(--white);
+}
+
+header a {
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+header a:hover {
+    color: var(--gold);
+}
+
+header button {
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    background: transparent;
+}
+
+header button:hover {
+    border-color: var(--red);
+    background: var(--red);
+}
+
+/* Main page layouts */
+main {
+    width: min(1000px, calc(100% - 40px));
+    margin: 40px auto 72px;
+}
+
+.dashboard-main {
+    display: grid;
+    gap: 28px;
+    width: min(1100px, calc(100% - 40px));
+    margin: 40px auto 72px;
+}
+
+/* Dashboard welcome panel */
+.dashboard-welcome {
+    padding: clamp(28px, 5vw, 52px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-welcome > p:first-child {
+    margin-bottom: 8px;
+    color: var(--red-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.dashboard-welcome h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.dashboard-welcome p:last-child {
+    max-width: 650px;
+    margin-bottom: 0;
+    color: var(--slate);
+    font-size: 1.08rem;
+}
+
+#dashboard-message:empty {
+    display: none;
+}
+
+/* Dashboard baseball topic cards */
+.dashboard-topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.dashboard-topics h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    font-size: 1.7rem;
+}
+
+/* Shared card style for topic cards and quiz results. */
+article {
+    min-height: 155px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 32px rgba(28, 63, 46, 0.14);
+}
+
+article h3 {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+}
+
+article p {
+    margin-bottom: 0;
+    color: var(--slate);
+}
+
+/* Quiz promotion panel on the dashboard. */
+.quiz-promo {
+    padding: clamp(24px, 4vw, 36px);
+    border: 1px solid #c5d6c9;
+    border-radius: 16px;
+    background: #e3eee6;
+    box-shadow: var(--shadow);
+}
+
+.quiz-promo h2 {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+}
+
+.quiz-promo p {
+    margin-bottom: 18px;
+    color: var(--slate);
+}
+
+.quiz-promo a {
+    display: inline-flex;
+    width: fit-content;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.quiz-promo a:hover {
+    background: var(--red-dark);
+    color: var(--white);
+}
+
+/* AI tutor panel styled like a coach's notes area. */
+.tutor-panel {
+    position: relative;
+    padding: clamp(24px, 4vw, 40px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 16px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 27px,
+            rgba(255, 255, 255, 0.025) 28px
+        ),
+        var(--green-dark);
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.tutor-eyebrow {
+    margin-bottom: 8px;
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.tutor-panel h2 {
+    margin-bottom: 8px;
+    font-size: 1.8rem;
+}
+
+.tutor-panel > p:not(.tutor-eyebrow) {
+    margin-bottom: 24px;
+    color: #e0e9df;
+}
+
+/* Arranges the tutor label, question field, and button. */
+#tutor-form {
+    display: grid;
+    gap: 12px;
+}
+
+#tutor-form label {
+    font-weight: 700;
+}
+
+#question {
+    width: 100%;
+    min-height: 130px;
+    resize: vertical;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--green-dark);
+    font: inherit;
+}
+
+#tutor-form button {
+    justify-self: start;
+}
+
+/* Displays the tutor's response like a card of coaching notes. */
+#tutor-response {
+    margin: 8px 0 0;
+    padding: 18px;
+    border-left: 4px solid var(--gold);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--green-dark);
+    white-space: pre-line;
+}
+
+#tutor-response:empty {
+    display: none;
+}
+
+/* Quiz setup */
+#quiz-setup {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#quiz-setup label {
+    grid-column: 1 / -1;
+    font-weight: 700;
+}
+
+#quiz-setup select {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--green-dark);
+    font: inherit;
+}
+
+#quiz-setup button {
+    align-self: end;
+}
+
+#quiz-message:empty {
+    display: none;
+}
+
+/* Quiz questions and results */
+#quiz-form,
+#quiz-results {
+    margin: 20px 0;
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+#quiz-form {
+    display: grid;
+    gap: 18px;
+}
+
+#quiz-form > button {
+    justify-self: start;
+}
+
+/* Groups each question's answer choices. */
+#quiz-questions fieldset {
+    margin: 0 0 18px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fbfaf5;
+}
+
+#quiz-questions legend {
+    padding: 0 6px;
+    font-weight: 700;
+}
+
+#quiz-questions label {
+    display: inline-block;
+    padding: 4px 0;
+    cursor: pointer;
+}
+
+#quiz-questions input[type="radio"] {
+    accent-color: var(--green);
+}
+
+/* Makes the score stand out after a quiz is submitted. */
+#results-content > p:first-child {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: var(--green-dark);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Styles the answer feedback according to whether it was correct. */
+.quiz-answer {
+    margin: 12px 0 8px;
+    padding: 10px 14px;
+    border-left: 4px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.quiz-answer-correct {
+    border-left-color: var(--green);
+    background: #e9f2e9;
+    color: var(--green-dark);
+}
+
+.quiz-answer-incorrect {
+    border-left-color: var(--red);
+    background: #f8e9e5;
+    color: var(--red-dark);
+}
+
+.quiz-explanation {
+    color: var(--slate);
+}
+
+#quiz-results h2,
+#quiz-history h2 {
+    color: var(--green-dark);
+}
+
+#quiz-results article {
+    min-height: 0;
+    margin: 16px 0;
+}
+
+/* Recent quiz scores */
+#quiz-history {
+    padding: clamp(22px, 4vw, 34px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+#history-message:empty {
+    display: none;
+}
+
+#history-message {
+    color: var(--slate);
+}
+
+#history-content ul {
+    display: grid;
+    gap: 10px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#history-content li {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #fbfaf5;
+    color: var(--green-dark);
+    font-weight: 600;
+}
+
+/* Sign-up and sign-in pages */
+body.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 28px;
+}
+
+.auth-shell {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    width: min(960px, 100%);
+    min-height: 510px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.auth-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(32px, 5vw, 60px);
+    background: var(--green-dark);
+    color: var(--white);
+}
+
+.auth-brand {
+    margin-bottom: 54px;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+}
+
+.auth-intro h1 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.15;
+}
+
+.auth-intro p {
+    max-width: 330px;
+    margin: 0;
+    color: #e0e9df;
+    font-size: 1.05rem;
+}
+
+.auth-form-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(30px, 5vw, 58px);
+}
+
+.auth-form-panel form {
+    display: grid;
+    gap: 9px;
+}
+
+.auth-form-panel label {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.auth-form-panel input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #cbd2c5;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--green-dark);
+    font: inherit;
+}
+
+.auth-form-panel input:focus {
+    border-color: var(--green);
+    outline: 3px solid rgba(40, 84, 63, 0.16);
+    outline-offset: 1px;
+}
+
+.auth-form-panel button {
+    justify-self: start;
+    min-width: 150px;
+    margin-top: 22px;
+}
+
+#form-message:empty {
+    display: none;
+}
+
+#form-message {
+    margin: 8px 0 0;
+    color: var(--green-dark);
+}
+
+.auth-switch {
+    margin: 26px 0 10px;
+    color: var(--slate);
+}
+
+.auth-form-panel a {
+    color: var(--red-dark);
+    font-weight: 600;
+}
+
+.back-link {
+    font-size: 0.9rem;
+}
+
+/* Public welcome page navigation */
+.landing-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.landing-header nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.landing-header nav a {
+    font-size: 0.95rem;
+}
+
+.landing-header .landing-nav-button {
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: var(--red);
+}
+
+.landing-header .landing-nav-button:hover {
+    background: var(--red-dark);
+}
+
+/* Centers the landing page content. */
+main.landing-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(1080px, calc(100% - 40px));
+    margin: clamp(45px, 8vh, 84px) auto 72px;
+    text-align: center;
+}
+
+/* Scoreboard-style welcome area on the landing page. */
+.landing-scoreboard {
+    position: relative;
+    isolation: isolate;
+    width: min(900px, 100%);
+    margin-bottom: 48px;
+    padding: clamp(38px, 7vw, 76px) clamp(24px, 6vw, 70px);
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    border-radius: 18px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 31px,
+            rgba(255, 255, 255, 0.035) 32px
+        ),
+        var(--green-dark);
+    color: var(--white);
+    box-shadow: 0 18px 44px rgba(28, 63, 46, 0.2);
+}
+
+/* Adds an inset frame around the scoreboard panel. */
+.landing-scoreboard::before {
+    position: absolute;
+    z-index: -1;
+    inset: 10px;
+    border: 1px solid rgba(225, 189, 117, 0.35);
+    border-radius: 11px;
+    content: "";
+    pointer-events: none;
+}
+
+/* Decorative home-plate detail inside the landing page scoreboard. */
+.home-plate-mark {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    width: 42px;
+    height: 38px;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 65%, 50% 100%, 0 65%);
+    opacity: 0.95;
+}
+
+.landing-eyebrow {
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+}
+
+.landing-scoreboard h1 {
+    max-width: 850px;
+    margin: 0 auto 14px;
+    color: var(--white);
+    font-size: clamp(2.8rem, 8vw, 5rem);
+    line-height: 1.05;
+}
+
+.landing-copy {
+    max-width: 660px;
+    margin: 0 auto;
+    color: #e0e9df;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+}
+
+/* Places the landing page account actions in a centered row. */
+.landing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin: 26px 0 0;
+}
+
+.landing-button {
+    display: inline-block;
+    padding: 13px 20px;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.landing-button:hover {
+    transform: translateY(-2px);
+}
+
+.landing-button-primary {
+    background: var(--red);
+    color: var(--white);
+}
+
+.landing-button-primary:hover {
+    background: var(--red-dark);
+    color: var(--white);
+}
+
+.landing-button-secondary {
+    border-color: var(--gold);
+    background: var(--white);
+    color: var(--green-dark);
+}
+
+.landing-button-secondary:hover {
+    background: #f4e9df;
+    color: var(--green-dark);
+}
+
+/* Displays the landing page topic cards in three columns. */
+.landing-topics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    text-align: left;
+}
+
+.landing-topics article {
+    min-height: 150px;
+}
+
+.landing-topics h2 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.landing-topics p {
+    margin-bottom: 0;
+    color: var(--slate);
+}
+
+/* Mobile layouts */
+@media (max-width: 700px) {
+    header {
+        padding: 14px 20px;
+    }
+
+    main,
+    .dashboard-main {
+        width: calc(100% - 28px);
+        margin-top: 24px;
+    }
+
+    .dashboard-main {
+        gap: 20px;
+    }
+
+    /* Stacks topic cards on smaller screens. */
+    .dashboard-topics,
+    .landing-topics {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-topics h2 {
+        grid-column: auto;
+    }
+
+    /* Stacks sign-in and sign-up panels on smaller screens. */
+    body.auth-page {
+        padding: 16px;
+    }
+
+    .auth-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .auth-intro {
+        padding: 28px;
+    }
+
+    .auth-brand {
+        margin-bottom: 28px;
+    }
+
+    .auth-form-panel {
+        padding: 28px;
+    }
+
+    .landing-header {
+        padding: 14px 18px;
+    }
+
+    .landing-header nav {
+        gap: 12px;
+    }
+
+    .landing-header nav a {
+        font-size: 0.85rem;
+    }
+
+    main.landing-main {
+        width: calc(100% - 28px);
+    }
+
+    .landing-scoreboard {
+        padding: 58px 22px 34px;
+    }
+
+    .home-plate-mark {
+        top: 16px;
+        right: 18px;
+        width: 32px;
+        height: 29px;
+    }
+}
+
+/* Stacks quiz setup controls on narrow screens. */
+@media (max-width: 500px) {
+    #quiz-setup {
+        grid-template-columns: 1fr;
+    }
+
+    #quiz-setup label {
+        grid-column: auto;
+    }
+
+    #quiz-setup button {
+        justify-self: start;
+    }
+}
+
+/* Styles the back-to-dashboard link on the quiz page. */
+.dashboard-main > a[href="/app"] {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--green);
+    color: var(--white);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-main > a[href="/app"]:hover {
+    background: var(--green-dark);
+    color: var(--gold);
+}

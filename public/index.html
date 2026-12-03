@@ -1,12 +1,63 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Baseball IQ Tutor</title>
-    </head>
-    <body>
-        <h1>Baseball IQ Tutor</h1>
-        <p>A baseball learning app</p>
-    </body>
+<head>
+    <!-- Sets the character encoding and makes the page responsive on mobile screens. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Sets the browser tab title and loads the shared site styles. -->
+    <title>Baseball IQ Tutor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="landing-page">
+    <!-- Provides the site name and links to the account pages. -->
+    <header class="landing-header">
+        <a href="/">Baseball IQ Tutor</a>
+        <nav aria-label="Account">
+            <a href="/signin.html">Sign In</a>
+            <a class="landing-nav-button" href="/signup.html">Create Account</a>
+        </nav>
+    </header>
+
+    <main class="landing-main">
+        <!-- Groups the main welcome content into a scoreboard-inspired hero. -->
+        <section class="landing-scoreboard" aria-labelledby="landing-title">
+            <!-- Decorative home-plate shape; hidden from screen readers. -->
+            <span class="home-plate-mark" aria-hidden="true"></span>
+
+            <p class="landing-eyebrow">NOW PLAYING: YOUR BASEBALL IQ</p>
+            <h1 id="landing-title">Build your baseball IQ</h1>
+            <p class="landing-copy">
+                Ask questions about baseball rules, strategy, players, and statistics.
+                Get clear explanations from your AI tutor.
+            </p>
+
+            <!-- Provides the primary actions for signing up or signing in. -->
+            <div class="landing-actions">
+                <a class="landing-button landing-button-primary" href="/signup.html">
+                    Create Your Account
+                </a>
+                <a class="landing-button landing-button-secondary" href="/signin.html">
+                    Sign In
+                </a>
+            </div>
+        </section>
+
+        <!-- Previews the main topics users can explore after signing in. -->
+        <div class="landing-topics">
+            <article>
+                <h2>Rules &amp; Strategy</h2>
+                <p>Understand the decisions and rules that shape the game.</p>
+            </article>
+            <article>
+                <h2>Players &amp; Teams</h2>
+                <p>Explore baseball history and the people who define the game.</p>
+            </article>
+            <article>
+                <h2>Statistics</h2>
+                <p>Learn what baseball numbers mean and how to read them.</p>
+            </article>
+        </div>
+    </main>
+</body>
 </html>
