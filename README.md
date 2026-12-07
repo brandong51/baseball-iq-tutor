@@ -22,27 +22,36 @@
 
 ## Run the App Locally
 
-When it runs successfully, the terminal will tell you the url for the server. You then follow the url in any browser of your choice. 
-
-You have to install the dependencies:
+You have to install the dependencies(from the project folder):
 
 Run the command: 
 
+```bash
     npm install
-
+```
 However, if powershell block npm, the run:
 
+```bash    
     npm.cmd install
+```
 
-You have to create a .env file in the main project folder. Your .env file will include
+You have to create a .env file in the project root. Your .env file will include (remember this is local only)
 
-    - MONGODB_URI=your_mongodb_connection_string
-    - SESSION_SECRET=your_session_secret
-    - GEMINI_API_KEY=your_gemini_api_key
+```
+MONGODB_URI=your_mongodb_connection_string
+SESSION_SECRET=your_session_secret
+GEMINI_API_KEY=your_gemini_api_key
+```
+Please keep these keys private and safe, do not upload it to Github. Add your .env file to .gitignore.
 
 To run the app locally, you first have to be in the project's main folder(baseball-iq-tutor). Then in the terminal run the command
 
+```bash
     node server/server.js
+```
+After running the command, follow the link in your browser:
+
+    http://localhost:3000/
 
 ## APIs
 
@@ -63,7 +72,7 @@ I used MongoDB for the database, there are three collections in the database.
     - username
     - usernameLower
     - email
-    - passwordHash
+    - passwordHash (stores a hashed password and not the original password)
     - createdAt
 
 - sessions:
@@ -94,7 +103,7 @@ I used MongoDB for the database, there are three collections in the database.
 
 ## Deployment 
 
-App URL: https://baseball-iq-tutor.onrender.com/app
+App URL: https://baseball-iq-tutor.onrender.com/
 
 ## Project Structure
 
